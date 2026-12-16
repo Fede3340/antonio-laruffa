@@ -20,37 +20,60 @@ ul{list-style:none}
 .logo{display:flex;flex-direction:column;align-items:center;padding-left:.32em;font:200 19px/24px Raleway,sans-serif;letter-spacing:.32em;white-space:nowrap}
 .logo span+span{color:var(--slate)}
 
-.foot{display:flex;justify-content:flex-end;padding:56px var(--m) 32px;font-size:13px;letter-spacing:.08em}
+/* Il piede: i collegamenti e, sotto, la riga legale (partita IVA, Ordine, privacy) */
+.foot{display:flex;flex-direction:column;align-items:flex-end;gap:6px;padding:56px var(--m) 32px;font-size:13px;letter-spacing:.08em}
 .links{display:flex;gap:26px;color:var(--slate)}
-.links a:hover{color:var(--ink)}
+.links a:hover,.legal a:hover{color:var(--ink)}
+.legal{letter-spacing:0;color:var(--slate)}
+.foot .legal{text-align:right}
+/* Area di tocco di almeno 24 px in altezza, senza cambiare l'aspetto */
+.links a,.pause,.tools button{padding:2px 0;margin:-2px 0}
+.legal a{display:inline-block;padding:2px 0;margin:-2px 0}
 
-/* Prima pagina: un progetto alla volta, dentro il bianco del foglio */
-.home{height:100vh;height:100svh;display:grid;grid-template-rows:auto minmax(0,1fr) auto;overflow:hidden}
-.home .bar{position:static}
-.stage{position:relative;margin:0 var(--m);overflow:hidden;background:var(--wait)}
-.stage img{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;opacity:0;transition:opacity 1.2s ease}
-.stage img.on{opacity:1}
-.home .foot{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:baseline;column-gap:56px;padding:20px var(--m) 26px}
-.caption{min-width:0;transition:opacity .35s ease}
-.caption.out{opacity:0}
-.caption .name{font:200 18px/1.3 Raleway,sans-serif;letter-spacing:.16em}
-.caption .meta{margin-left:14px;color:var(--slate)}
-.caption a:hover .name{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:6px}
+/* Prima pagina: il segno di Antonio a sinistra, l'opera a destra fino al bordo dello schermo; un progetto del giro alla volta */
+.home{display:grid;grid-template-columns:var(--m) 336px 96px minmax(0,1fr);grid-template-rows:auto 22px 336px auto minmax(0,1fr) auto;min-height:100vh;min-height:100svh}
+.home .bar{position:static;grid-column:1/-1}
+.plate-image{grid-column:4;grid-row:3/-1;position:relative;overflow:hidden}
+.plate-image img{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;animation:luce 1.9s cubic-bezier(.33,0,.15,1) .5s backwards}
+/* L'opera si svela dall'alto con una maschera dal bordo sfumato; finita l'animazione la maschera non c'è più */
+@keyframes luce{
+  from{-webkit-mask:linear-gradient(#000 0 45%,transparent 55% 100%) 0 100%/100% 220% no-repeat;mask:linear-gradient(#000 0 45%,transparent 55% 100%) 0 100%/100% 220% no-repeat}
+  to{-webkit-mask:linear-gradient(#000 0 45%,transparent 55% 100%) 0 0/100% 220% no-repeat;mask:linear-gradient(#000 0 45%,transparent 55% 100%) 0 0/100% 220% no-repeat}
+}
+.plate-sign{grid-column:2;grid-row:3;display:block}
+.plate-sign svg{display:block;width:100%;height:100%;overflow:hidden}
+.plate-sign image{animation:compare .7s ease-out 1.55s backwards}
+.plate-sign path{fill:none;stroke:#111;stroke-linejoin:round}
+.plate-title{grid-column:2;grid-row:4;margin-top:30px;animation:compare .5s 1.7s backwards;transition:opacity .5s}
+.plate-title.out{opacity:0}
+@keyframes compare{from{opacity:0}}
+.plate-name{display:block;font:200 28px/1.25 Raleway,sans-serif;letter-spacing:.16em;text-wrap:balance}
+.plate-meta{display:block;margin-top:8px;font-size:15px;line-height:24px;color:var(--slate);text-wrap:balance}
+.plate-title a:hover .plate-name{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:6px}
+.plate-foot{grid-column:2;grid-row:6;display:flex;flex-direction:column;gap:6px;padding-bottom:26px;font-size:13px;letter-spacing:.08em}
+.commands{display:flex;align-items:baseline;gap:40px}
+.plate-foot .links{gap:24px}
 .pause{color:var(--slate)}
 .pause:hover{color:var(--ink)}
 
-/* Progetti: le icone, oppure l'elenco */
+/* Progetti: i segni, oppure l'elenco */
 .tools{display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px 40px;padding:20px var(--m) 48px;font-size:13px;letter-spacing:.08em;color:var(--slate)}
 .tools div{display:flex;flex-wrap:wrap;gap:8px 22px}
 .tools button:hover{color:var(--ink)}
 .tools [aria-pressed=true]{color:var(--ink);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:6px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(190px,40vw),1fr));gap:56px 32px;padding:0 var(--m)}
-.grid a{display:block}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(240px,40vw),1fr));gap:32px;padding:0 var(--m)}
+.grid a{display:block;position:relative;container-type:inline-size}
 .sign{display:block;aspect-ratio:1}
 .sign img{width:100%;height:100%;object-fit:contain}
 .sign.empty{background:var(--wait)}
-.grid .name{display:block;margin-top:16px;letter-spacing:.04em}
-.grid .meta,.pair .meta{display:block;font-size:13px;color:var(--slate)}
+/* Col segno si vede solo il segno; nome, luogo e anno restano per chi legge con la voce */
+.grid .meta,.grid .sign:not(.empty)~.name{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.grid .sign img{transition:opacity .2s}
+.grid a:hover .sign img{opacity:.6}
+/* Senza segno il nome sta al centro del quadrato, scritto come il logo */
+.grid .sign.empty{background:none}
+.grid .sign.empty~.name{position:absolute;inset:0;display:grid;place-items:center;padding:0 12% 0 calc(12% + .2em);text-align:center;text-wrap:balance;font-weight:200;font-size:clamp(12px,9cqi,22px);line-height:1.35;letter-spacing:.2em}
+.pair .meta{display:block;font-size:13px;color:var(--slate)}
 .grid a:hover .name,.list a:hover .name,.pair a:hover .name{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px}
 .list{padding:0 var(--m)}
 .list a{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,3fr) 72px minmax(0,1.4fr);gap:24px;padding:10px 0;color:var(--slate)}
@@ -61,11 +84,12 @@ ul{list-style:none}
 .project{display:grid;grid-template-columns:minmax(260px,380px) minmax(0,1fr);column-gap:80px;padding:16px var(--m) 0}
 .project .head{position:sticky;top:120px;align-self:start}
 .head-sign{width:96px;margin:0 0 28px -6px}
-.project h1,.sacred h1,.motto{font:200 40px/1.2 Raleway,sans-serif;letter-spacing:.22em;text-wrap:balance}
-.project h1{margin-bottom:32px}
+.project h1,.sacred h1,.plain h1,.motto{font:200 40px/1.2 Raleway,sans-serif;letter-spacing:.22em;text-wrap:balance}
+.project h1,.plain h1{margin-bottom:32px}
 .facts div{display:grid;grid-template-columns:104px minmax(0,1fr);gap:16px;padding:5px 0;font-size:14px}
 .facts dt{color:var(--slate)}
 .text{margin-top:32px;max-width:32em}
+.text p+p{margin-top:1em}
 .images{display:flex;flex-direction:column;gap:24px}
 .images img{width:100%}
 .big-sign img{width:360px}
@@ -74,7 +98,7 @@ ul{list-style:none}
 .next:hover span{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:6px}
 
 /* Sacro e Studio */
-.sacred,.studio{padding:16px var(--m) 0}
+.sacred,.studio,.plain{padding:16px var(--m) 0}
 .sacred h1{margin-bottom:48px}
 .pair{display:grid;grid-template-columns:1fr 1fr;gap:32px}
 .pair img{width:100%;aspect-ratio:1;object-fit:cover}
@@ -85,24 +109,32 @@ ul{list-style:none}
 .bio{max-width:34em}
 .bio p+p{margin-top:1em}
 
+/* Informativa privacy e pagina non trovata */
+.plain .text{margin-top:0;max-width:34em}
+.plain .text a{display:inline-block;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px}
+
 @media (max-width:899px){
   :root{--m:40px}
   .project,.studio{display:block}
   .project .head{position:static;margin-bottom:40px}
   .motto{margin-bottom:32px}
+  /* Da 600 a 899 px la prima pagina è quella del telefono, col quadrato del segno di 168 px */
+  .home{grid-template-columns:var(--m) 168px 18px minmax(0,1fr) var(--m);grid-template-rows:auto 14px 168px 20px minmax(200px,1fr) auto}
+  .plate-image{grid-column:1/-1;grid-row:5}
+  .plate-title{grid-column:4;grid-row:3;align-self:end;margin:0;padding-bottom:4px}
+  .plate-foot{grid-column:2/5;padding:17px 0 20px}
+  .commands{justify-content:space-between}
 }
 @media (max-width:599px){
   :root{--m:20px}
   .bar{padding:18px var(--m) 16px}
-  .bar>a:not(.logo){font-size:12px;line-height:20px}
+  .bar>a:not(.logo){font-size:12px;line-height:20px;padding:2px 0;margin:-2px 0}
   .logo{font-size:15px;line-height:20px;letter-spacing:.24em;padding-left:.24em}
-  .home .foot{grid-template-columns:auto 1fr;gap:12px 24px;padding:16px var(--m) 20px}
-  .caption{grid-column:1/-1}
-  .caption .name{display:block;font-size:16px;letter-spacing:.14em}
-  .caption .meta{margin-left:0}
-  .home .links{justify-self:end}
-  .grid{gap:40px 16px}
-  .project h1,.sacred h1,.motto{font-size:26px;letter-spacing:.16em}
+  .home{grid-template-columns:var(--m) 128px 18px minmax(0,1fr) var(--m);grid-template-rows:auto 14px 128px 20px minmax(200px,1fr) auto}
+  .plate-name{font-size:22px;line-height:28px;letter-spacing:.14em}
+  .plate-meta{margin-top:2px;font-size:13px;line-height:20px}
+  .grid{gap:16px}
+  .project h1,.sacred h1,.plain h1,.motto{font-size:26px;letter-spacing:.16em}
   .facts div{grid-template-columns:96px minmax(0,1fr)}
   .list a{display:flex;flex-wrap:wrap;gap:0 10px}
   .list .name{flex-basis:100%}
@@ -115,5 +147,6 @@ ul{list-style:none}
   .logo{font-size:14px;letter-spacing:.2em;padding-left:.2em}
 }
 @media (prefers-reduced-motion:reduce){
-  .stage img,.caption{transition:none}
+  .plate-image img,.plate-sign image,.plate-title{animation:none}
+  .plate-title,.grid .sign img{transition:none}
 }
