@@ -1,5 +1,6 @@
 // Il giro della prima pagina: ogni progetto resta 8 secondi, poi parte il successivo.
 // L'opera, il segno pieno e il nome entrano con le animazioni di site.css; qui si disegnano i tratti del segno.
+// Nella seconda versione (/versione-2/) il segno non c'è.
 const plates = JSON.parse(document.getElementById('giro').textContent);
 const image = document.querySelector('.plate-image');
 const sign = document.querySelector('.plate-sign');
@@ -58,7 +59,7 @@ function preload(p) {
   img.sizes = sizes;
   img.srcset = p.srcset;
   img.style.objectPosition = p.pos;
-  new Image().src = p.sign.src;
+  if (sign) new Image().src = p.sign.src;
   return { img, decoded: img.decode().catch(() => {}) };
 }
 
@@ -72,10 +73,13 @@ async function change() {
   const old = [...image.querySelectorAll('img')];
   image.append(img);
   setTimeout(() => old.forEach(o => o.remove()), still ? 0 : 2600);
-  image.href = sign.href = p.href;
-  const svg = signDrawing(p.sign);
-  sign.replaceChildren(svg);
-  draw(svg, p.sign.paths, 0);
+  image.href = p.href;
+  if (sign) {
+    sign.href = p.href;
+    const svg = signDrawing(p.sign);
+    sign.replaceChildren(svg);
+    draw(svg, p.sign.paths, 0);
+  }
   title.classList.add('out');
   setTimeout(() => {
     link.href = p.href;
@@ -92,7 +96,7 @@ function schedule() {
 }
 
 // Il primo segno si disegna al passo dell'animazione già partita col caricamento della pagina.
-draw(sign.querySelector('svg'), plates[0].sign.paths, sign.querySelector('image').getAnimations()[0]?.currentTime ?? 0);
+if (sign) draw(sign.querySelector('svg'), plates[0].sign.paths, sign.querySelector('image').getAnimations()[0]?.currentTime ?? 0);
 
 if (pause) {
   ready = preload(plates[1]);

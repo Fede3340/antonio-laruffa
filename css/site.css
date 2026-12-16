@@ -56,6 +56,21 @@ ul{list-style:none}
 .pause{color:var(--slate)}
 .pause:hover{color:var(--ink)}
 
+/* Seconda versione della prima pagina (/versione-2/): l'opera a tutto schermo, menu in alto, nome e collegamenti in basso al
+   centro. Il nome non sta in mezzo per non coprire l'opera; le sfumature scure in alto e in basso tengono leggibile il testo
+   bianco su ogni foto del giro. */
+.cover{display:grid;grid-template-rows:auto minmax(0,1fr) auto;height:100vh;height:100svh;overflow:hidden;background:#222;color:#fff}
+.cover .bar{background:none}
+.cover .plate-image{position:absolute;inset:0}
+.cover .plate-image::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(0,0,0,.58),rgba(0,0,0,.5) 100px,transparent 30%,transparent 50%,rgba(0,0,0,.52) calc(100% - 220px),rgba(0,0,0,.62))}
+.cover .plate-title,.cover .plate-foot{position:relative;z-index:1;grid-column:1;margin:0;text-align:center}
+.cover .plate-title{grid-row:2;align-self:end;padding:0 var(--m) 28px}
+.cover .plate-name{padding-left:.16em}
+.cover .plate-foot{grid-row:3;align-items:center;padding:0 var(--m) 26px}
+.cover .bar>a:not(.logo),.cover .logo span+span,.cover .plate-meta,.cover .links a,.cover .pause,.cover .legal{color:#fff}
+.cover .bar>a:not(.logo):hover,.cover .links a:hover,.cover .legal a:hover,.cover .pause:hover{color:#fff;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:6px}
+.cover :focus-visible{outline-color:#fff}
+
 /* Progetti: i segni, oppure l'elenco */
 .tools{display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px 40px;padding:20px var(--m) 48px;font-size:13px;letter-spacing:.08em;color:var(--slate)}
 .tools div{display:flex;flex-wrap:wrap;gap:8px 22px}
