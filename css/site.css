@@ -18,7 +18,7 @@ ul{list-style:none}
 .bar>a:not(.logo):hover,.bar>a[aria-current]{color:var(--ink)}
 .bar>a[aria-current],.links a[aria-current]{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:6px}
 .logo{display:flex;flex-direction:column;align-items:center;padding-left:.32em;font:200 19px/24px Raleway,sans-serif;letter-spacing:.32em;white-space:nowrap}
-.logo span+span{color:var(--slate)}
+.logo span:first-child{color:var(--slate)}
 
 /* Il piede: i collegamenti e, sotto, la riga legale (partita IVA, Ordine, privacy) */
 .foot{display:flex;flex-direction:column;align-items:flex-end;gap:6px;padding:56px var(--m) 32px;font-size:13px;letter-spacing:.08em}
@@ -67,7 +67,7 @@ ul{list-style:none}
 .cover .plate-title{grid-row:2;align-self:end;padding:0 var(--m) 28px}
 .cover .plate-name{padding-left:.16em}
 .cover .plate-foot{grid-row:3;align-items:center;padding:0 var(--m) 26px}
-.cover .bar>a:not(.logo),.cover .logo span+span,.cover .plate-meta,.cover .links a,.cover .pause,.cover .legal{color:#fff}
+.cover .bar>a:not(.logo),.cover .logo span:first-child,.cover .plate-meta,.cover .links a,.cover .pause,.cover .legal{color:#fff}
 .cover .bar>a:not(.logo):hover,.cover .links a:hover,.cover .legal a:hover,.cover .pause:hover{color:#fff;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:6px}
 .cover :focus-visible{outline-color:#fff}
 
