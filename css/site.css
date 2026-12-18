@@ -13,50 +13,53 @@ ul{list-style:none}
 :focus-visible{outline:1px solid currentColor;outline-offset:4px}
 .sr-only{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .logo{white-space:nowrap}
-[aria-current],.top a:hover,.bottom a:hover,.tools [aria-pressed=true],.legal a:hover,.text a,.plate-title a:hover,.next:hover span,.grid a:hover .name,.list a:hover .name{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px}
+[aria-current],.top a:hover,.bottom a:hover,.tools [aria-pressed=true],.legal a:hover,.text a,.plate-title a:hover .plate-name,.next:hover span,.grid a:hover .name,.list a:hover .name{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px}
 
-/* Le due barre restano ferme alla stessa altezza in ogni pagina, ognuna in un gruppo al centro:
-   in alto Progetti, il nome e Ricerca, in basso Email, Studio e Instagram. Sono larghe quanto la finestra intera, anche
-   sotto la barra di scorrimento: così le voci non si spostano di lato fra una pagina che scorre e una che non scorre */
-.top,.bottom{position:fixed;left:0;right:calc(100% - 100vw);z-index:2;display:flex;flex-wrap:wrap;justify-content:center;column-gap:40px;padding:16px var(--m);background:#fff}
+/* Le due barre restano ferme alla stessa altezza in ogni pagina: in alto Progetti, il nome e Ricerca, in basso Email,
+   Studio e Instagram. Tre colonne, con la voce di mezzo sull'asse della finestra: il nome e Studio stanno uno sopra
+   l'altro anche se le voci ai lati sono larghe in modo diverso. Le pagine che scorrono tengono lo spazio della barra di
+   scorrimento da tutt'e due i lati, così l'asse resta quello della prima pagina, che non scorre, e niente si sposta di
+   lato passando da una pagina all'altra o da un filtro all'altro */
+html:has(main){scrollbar-gutter:stable both-edges}
+.top,.bottom{position:fixed;left:0;right:0;z-index:2;display:grid;grid-template-columns:1fr auto 1fr;column-gap:40px;padding:16px var(--m);background:#fff}
+.top>:first-child,.bottom>:first-child{justify-self:end}
+.top>:last-child,.bottom>:last-child{justify-self:start}
+/* Ogni voce si prende su tutta l'altezza della barra, non solo sulla riga della parola */
+.top a,.bottom a{position:relative}
+.top a::after,.bottom a::after{content:"";position:absolute;inset:-16px -8px}
+/* Ciò che prende il fuoco dalla tastiera non finisce sotto le barre */
+html{scroll-padding-block:calc(var(--top) + 16px) calc(var(--bottom) + 16px)}
 .top{top:0}
 .bottom{bottom:0}
 
-/* Il piede delle pagine interne: la riga legale (partita IVA, Ordine, privacy) chiude il contenuto, sopra la barra in basso */
-.foot{padding:48px var(--m) calc(var(--bottom) + 32px)}
+/* Il piede delle pagine interne: la riga legale (partita IVA, Ordine, privacy) chiude il contenuto, sopra la barra in
+   basso, anche quando la pagina è corta. Ogni voce va a capo intera; sul telefono una voce per riga */
+body:not(.home,.panel){display:flex;flex-direction:column;min-height:100vh;min-height:100svh}
+.foot{margin-top:auto;padding:48px var(--m) calc(var(--bottom) + 32px)}
 .legal{color:var(--slate);text-align:center}
-.legal a{display:inline-block}
+.legal span:not(.sep),.legal a{display:inline-block}
 
 .projects,.project,.sheet,.plain{padding:calc(var(--top) + 48px) var(--m) 0}
 
-/* Prima pagina: le foto a tutto schermo, una alla volta. Le scritte stanno sulla foto senza velatura quando la foto le
-   regge, come nello studio di riferimento: in bianco sulle foto scure, in inchiostro sui fondi chiari. Lo decide home.js,
-   misurando la foto sotto le scritte in alto e sotto quelle in basso. Dove la foto non regge nessuno dei due colori, e
-   finché non è misurata, una velatura scura in alto e una in basso tengono leggibile il bianco. Quella in basso è piena
-   sotto le scritte (220 px dal fondo, meno sugli schermi bassi) e sale piano per 200 px al più, senza arrivare alle scritte
-   in alto: con lo schermo basso, come il telefono in orizzontale, non finisce con uno stacco. Il nome del progetto sta
-   in basso per non coprire l'opera, staccato dalla riga legale, che resta vicina alla barra perché è del piede */
-.home{display:flex;flex-direction:column;justify-content:flex-end;height:100vh;height:100svh;overflow:hidden;background:#222;color:#fff}
-.home .top,.home .bottom{background:none}
-.home :is(.top,.bottom,.legal){transition:color .45s}
-.home .foot{padding:0 0 var(--bottom)}
-.plate-image{position:absolute;inset:0;z-index:0;overflow:hidden}
+/* Prima pagina: una foto alla volta fra le due barre, bianche come nelle altre pagine, e sotto la foto il nome del
+   progetto, come una didascalia. Le scritte non stanno mai sulla foto: la foto resta com'è e il testo si legge su
+   ognuna senza ombre. La riga legale, quando c'è, sta fra la didascalia e la barra, perché è del piede */
+.home{display:flex;flex-direction:column;height:100vh;height:100svh;overflow:hidden}
+.plate-image{position:relative;flex:1;min-height:0;margin-top:var(--top);overflow:hidden}
 .plate-image img{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover}
 .plate-image img+img{animation:entra .9s ease-in-out both}
 @keyframes entra{from{opacity:0}}
-.plate-image::before,.plate-image::after{content:"";position:absolute;left:0;right:0;z-index:1;transition:opacity .45s}
-.plate-image::before{top:0;height:max(30%,180px);background:linear-gradient(rgba(0,0,0,.58),rgba(0,0,0,.5) 100px,transparent)}
-.plate-image::after{bottom:0;height:min(100% - 80px,420px);background:linear-gradient(transparent,rgba(0,0,0,.52) calc(100% - min(220px,45vh)),rgba(0,0,0,.58) calc(100% - 140px),rgba(0,0,0,.62))}
-.home:is([data-alto=bianco],[data-alto=inchiostro]) .plate-image::before,.home:is([data-basso=bianco],[data-basso=inchiostro]) .plate-image::after{opacity:0}
-.home[data-alto=inchiostro] .top,.home[data-basso=inchiostro] :is(.plate-title,.legal,.bottom){color:var(--ink)}
-.plate-title{position:relative;z-index:1;margin-bottom:48px;padding:0 var(--m);text-align:center;transition:opacity .45s,color .45s}
+.plate-title{padding:16px var(--m) 0;text-align:center;transition:opacity .45s}
 .plate-title.out{opacity:0}
 .plate-title a{display:inline-flex;flex-wrap:wrap;justify-content:center;column-gap:1.5em}
-.home .legal{position:relative;z-index:1;padding:0 var(--m);color:#fff}
+/* Luogo e anno in grigio, come nell'elenco dei progetti: la didascalia non si legge come una quarta barra di voci */
+.plate-meta{color:var(--slate)}
+.home .foot{padding:24px var(--m) var(--bottom)}
 
 /* Progetti: i filtri al centro, poi i segni o l'elenco */
-.tools{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 64px;padding-bottom:48px;color:var(--slate)}
-.tools div{display:flex;flex-wrap:wrap;justify-content:center;column-gap:24px}
+.tools{display:flex;flex-wrap:wrap;justify-content:center;gap:24px 64px;padding-bottom:48px;color:var(--slate)}
+.tools div{display:flex;flex-wrap:wrap;justify-content:center;gap:24px}
+.tools button{position:relative}
 .tools button:hover,.tools [aria-pressed=true]{color:var(--ink)}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(240px,40vw),1fr));gap:32px}
 .grid a{display:block;position:relative}
@@ -67,7 +70,9 @@ ul{list-style:none}
 .grid .sign.empty~.name{position:absolute;inset:0;display:grid;place-items:center;padding:0 12%;text-align:center;text-wrap:balance}
 .grid .sign img{transition:opacity .2s}
 .grid a:hover .sign img{opacity:.6}
-.list a{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,3fr) 72px minmax(0,1.4fr);gap:24px;padding:10px 0;color:var(--slate)}
+/* Sul computer il luogo parte dove partono le foto dei progetti e i testi di Studio e Ricerca; se lo spazio non basta
+   si stringe la colonna del nome, mai il luogo o il tipo */
+.list a{display:grid;grid-template-columns:minmax(0,calc(380px + 80px - 24px)) minmax(11em,3fr) 72px minmax(6em,2fr);gap:24px;padding:10px 0;color:var(--slate)}
 .list .name,.list a:hover{color:var(--ink)}
 
 /* Un progetto: i dati a sinistra, fermi mentre scorrono le foto */
@@ -75,15 +80,22 @@ ul{list-style:none}
 .project .head{position:sticky;top:calc(var(--top) + 48px);align-self:start}
 .head-sign{width:96px;margin:0 0 24px -6px}
 .project h1,.plain h1{margin-bottom:24px}
+/* Senza segno il titolo è la prima cosa della colonna: la sua lettera maiuscola parte alla stessa altezza della prima foto */
+.project .head>h1:first-child{text-box:trim-start cap alphabetic}
 .facts div{display:grid;grid-template-columns:104px minmax(0,1fr);gap:16px}
 .facts dt{color:var(--slate)}
 .text{max-width:34em}
+/* Nessuna riga resta con una parola sola; le righe brevi si dividono in parti uguali */
+.text p{text-wrap:pretty}
+.entries li,.facts dd{text-wrap:balance}
 .text p+p{margin-top:24px}
 .project .text{margin-top:24px}
 .images{display:flex;flex-direction:column;gap:24px}
-.images img{width:100%}
+/* Ogni foto si vede intera fra le due barre: le foto più alte dello spazio restano nella loro proporzione, a sinistra */
+.images img{width:100%;max-height:calc(100svh - var(--top) - var(--bottom) - 96px);object-fit:contain;object-position:left top}
 .big-sign img{width:360px}
-.next{align-self:flex-end;margin-top:72px;color:var(--slate);text-align:right}
+.next{align-self:flex-start;margin-top:72px;color:var(--slate)}
+.next:hover,.text a:hover{color:var(--ink)}
 .next span{display:block;color:var(--ink)}
 
 /* Ricerca e Studio: le voci a sinistra, i testi e le righe a destra, sull'asse delle foto dei progetti */
@@ -91,20 +103,27 @@ ul{list-style:none}
 .part+.part{margin-top:48px}
 .entries li{display:grid;grid-template-columns:6em minmax(0,34em);column-gap:24px}
 .entries .whole{grid-column:1/-1}
+.entries .where{display:block}
 .where{color:var(--slate)}
 
 @media (max-width:899px){
   :root{--m:40px}
   .project,.part{display:block}
   .project .head{position:static;margin-bottom:48px}
+  .list a{grid-template-columns:minmax(0,3fr) minmax(0,3fr) 72px minmax(0,1.4fr)}
+  .images img{max-height:calc(100svh - var(--top) - var(--bottom) - 32px)}
   .part h2{margin-bottom:8px;color:var(--slate)}
 }
 @media (max-width:599px){
   :root{--m:20px}
   .grid{gap:16px}
   .facts div{grid-template-columns:96px minmax(0,1fr)}
-  .list a{display:flex;flex-wrap:wrap;gap:0 10px}
+  .list a{display:flex;flex-wrap:wrap;gap:0}
   .list .name{flex-basis:100%}
+  .list a span:nth-child(2):not(:empty)+span:not(:empty)::before{content:",\00a0"}
+  .tools button::after{content:"";position:absolute;inset:-10px 0}
+  .legal .sep{display:none}
+  .legal span:not(.sep){display:block}
   .list a span:nth-child(4){display:none}
   .entries li{grid-template-columns:4.5em minmax(0,1fr);column-gap:16px}
   .big-sign img{width:100%;max-width:360px}
@@ -112,14 +131,20 @@ ul{list-style:none}
 /* Sul telefono la barra in alto resta una riga come sul computer, con Progetti e Ricerca ai lati. Le tre voci in
    Raleway da 15 px sono larghe 283 px: sotto i 360 px non ci stanno, e il nome va sopra le due voci */
 @media (max-width:459px){
-  .top{justify-content:space-between;column-gap:0}
+  .top{column-gap:0}
+  .top>:first-child{justify-self:start}
+  .top>:last-child{justify-self:end}
 }
 @media (max-width:359px){
   :root{--top:72px}
-  .top{justify-content:center;column-gap:40px;padding-block:12px}
-  .top .logo{order:-1;flex-basis:100%;text-align:center}
+  .top{grid-template-columns:1fr 1fr;column-gap:40px;padding-block:12px}
+  .top .logo{order:-1;grid-column:1/-1;justify-self:center}
+  .top>:first-child{justify-self:end}
+  .top>:last-child{justify-self:start}
+  .top .logo::after{inset:-12px -8px 0}
+  .top a:not(.logo)::after{inset:0 -8px -12px}
 }
 @media (prefers-reduced-motion:reduce){
   .plate-image img+img{animation:none}
-  .plate-title,.grid .sign img,.plate-image::before,.plate-image::after,.home :is(.top,.bottom,.legal){transition:none}
+  .plate-title,.grid .sign img{transition:none}
 }
